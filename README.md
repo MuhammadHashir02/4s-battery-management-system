@@ -15,7 +15,7 @@ and temperature. The firmware controls passive cell balancing, estimates
 state of charge from pack voltage, and displays readings on an OLED.
 
 ## Explore the project
-
+- [Read the full bachelor’s thesis on Zenodo](https://doi.org/10.5281/zenodo.24654752)
 - [Final-year poster](Final-year%20project%20poster.pdf) — one-page project overview.
 - [Final defense slides](4S_BMS_Final_Defense_Slides.pdf) — presentation from the project defense.
 - [Hardware](Hardware/) — editable EasyEDA circuit schematic and PCB layout.
