@@ -1,3 +1,4 @@
+// ESP8266 demo: replay stored samples to four ThingSpeak fields.
 #include <ThingSpeak.h>
 #include <ESP8266WiFi.h>
 float  bat1[57]={86.5,86.65,87.04,87.58,88.12,88.66,89.2,89.74,90.28,90.82,91.36,91.9,92.44,92.98,93.52,92.06,94.6,95.14,95.68,96.22,96.76,97.3,97.84,98.38,98.92,99.46,100,100,100,100,100,99.11,98.32,97.33,96.44,95.55,94.66,93.77,92.88,91.99,91.1,90.21,89.32,88.43,87.54,86.65,87.04,87.58,88.12,88.66,89.2,89.74,90.28,90.82,91.36,91.9,92.44};
@@ -6,16 +7,16 @@ float bat3[57]={100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,
 float bat4[57]={100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100};
   
 
-const char ssid[]     = "ZONG MBB-E5573-81B8";
-const char password[] = "21493274";
+const char ssid[] = "YOUR_WIFI_NAME";
+const char password[] = "YOUR_WIFI_PASSWORD";
 
 unsigned long time1;
 long i;
 unsigned long time1_old;
 char thingSpeakAddress[] = "api.thingspeak.com";
-unsigned long channelID =  1095683;
-char* readAPIKey = "B20MUVYJ2XE1F681";
-char* writeAPIKey = "LQTLMT7PVV7YA4OJ";
+unsigned long channelID = 0; // Set your ThingSpeak channel ID.
+
+const char writeAPIKey[] = "YOUR_WRITE_API_KEY";
 const unsigned long postingInterval = 120L * 1000L;
 unsigned int dataFieldOne = 1;                            // Field to write temperature data
 unsigned int dataFieldTwo = 2;                       // Field to write temperature data
@@ -48,7 +49,7 @@ void loop() {
   time1 = millis();
   
   
-  if(time1-time1_old>30000 && i<=57)
+  if(time1-time1_old>30000 && i < 57)
   {
     time1_old=time1;
     float get_bat_1=bat1[i];
@@ -68,7 +69,7 @@ void loop() {
    
     
 }
-int connectWiFi(){
+void connectWiFi(){
     WiFi.begin( ssid, password );
     
       while (WiFi.status() != WL_CONNECTED) 
