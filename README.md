@@ -9,10 +9,9 @@ Pak-Austria Fachhochschule: Institute of Applied Sciences and Technology
 
 ## Project overview
 
-We developed a battery management system for four lithium-ion cells connected
-in series. An Arduino Mega monitors individual cell voltages, pack current,
-and temperature. The firmware controls passive cell balancing, estimates
-state of charge from pack voltage, and displays readings on an OLED.
+We developed a battery management system for a 4S9P lithium-ion battery pack. The pack contains 36 cells arranged in four series-connected groups, each with nine cells in parallel. It has a nominal voltage of 14.8 V, a full-charge voltage of 16.8 V, and a rated capacity of 52.2 Ah.
+
+An Arduino Mega 2560 monitors the voltage of each series group, measures pack current and temperature, and controls charging, load switching, and cooling. The firmware compares the four group voltages and activates passive balancing when a group exceeds the lowest group voltage by a configured threshold. It also estimates state of charge from pack voltage and displays battery measurements on an OLED screen.
 
 ## Explore the project
 - [Read the full bachelor’s thesis on Zenodo](https://doi.org/10.5281/zenodo.24654752)
